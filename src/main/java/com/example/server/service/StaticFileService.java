@@ -14,15 +14,18 @@ public class StaticFileService {
     public HttpResponse serveFile(String requestPath) {
         try {
             if (requestPath.equals("/")) {
+                // Treat the site root as the default homepage.
                 requestPath = "/index.html";
             }
 
             Path filePath = webRoot.resolve(requestPath.substring(1)).normalize();
 
+            // Normalising and checking the prefix blocks basic path traversal attempts.
             if (!filePath.startsWith(webRoot) || !Files.exists(filePath) || Files.isDirectory(filePath)) {
                 return serve404();
             }
 
+            // Only serve a small allow-list of safe static asset types.
             if (!isAllowedFileType(filePath.getFileName().toString())) {
                 return new HttpResponse(
                         403,
@@ -63,6 +66,7 @@ public class StaticFileService {
             Path notFoundPath = webRoot.resolve("404.html").normalize();
             byte[] content;
 
+            // Prefer the custom 404 page, but keep a tiny fallback in case it is missing.
             if (Files.exists(notFoundPath)) {
                 content = Files.readAllBytes(notFoundPath);
             } else {

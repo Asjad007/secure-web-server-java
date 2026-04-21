@@ -1,6 +1,7 @@
 package com.example.server.http;
 
 public class HttpRequest {
+    // This object keeps just the pieces of the request line that the server currently needs.
     private final String method;
     private final String path;
     private final String httpVersion;

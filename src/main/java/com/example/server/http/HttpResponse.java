@@ -1,6 +1,7 @@
 package com.example.server.http;
 
 public class HttpResponse {
+    // The response is kept intentionally lightweight: status line metadata plus raw body bytes.
     private final int statusCode;
     private final String statusText;
     private final String contentType;

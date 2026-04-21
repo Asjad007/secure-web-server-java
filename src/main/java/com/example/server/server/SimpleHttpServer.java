@@ -19,6 +19,7 @@ public class SimpleHttpServer {
             System.out.println("Open http://localhost:" + port + "/ in your browser");
 
             while (true) {
+                // Accept each client and hand it off so one slow request does not block others.
                 Socket clientSocket = serverSocket.accept();
                 new Thread(new ClientHandler(clientSocket)).start();
             }

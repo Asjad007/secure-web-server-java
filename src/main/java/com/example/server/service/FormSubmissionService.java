@@ -1,6 +1,8 @@
 package com.example.server.service;
+
 import com.example.server.http.HttpResponse;
 import com.example.server.security.InputValidator;
+
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -15,6 +17,7 @@ public class FormSubmissionService {
                 return badRequest("Invalid form submission");
             }
 
+            // Pull the expected fields out of the URL-encoded request body.
             String name = getValue(body, "name");
             String email = getValue(body, "email");
             String message = getValue(body, "message");
@@ -32,6 +35,7 @@ public class FormSubmissionService {
                 return badRequest("Invalid message");
             }
 
+            // Escape quotes before writing CSV so user input cannot break the row structure.
             String safeName = escapeCsv(name);
             String safeEmail = escapeCsv(email);
             String safeMessage = escapeCsv(message);
@@ -45,6 +49,7 @@ public class FormSubmissionService {
             );
 
             try (FileWriter writer = new FileWriter(filePath, true)) {
+                // Append each submission as a single CSV row for easy inspection later.
                 writer.write(record);
             }
 
@@ -75,6 +80,7 @@ public class FormSubmissionService {
     }
 
     private String decode(String value) {
+        // Browser form data arrives URL-encoded, so decode it before validation/storage.
         return java.net.URLDecoder.decode(value, java.nio.charset.StandardCharsets.UTF_8);
     }
 

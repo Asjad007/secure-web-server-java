@@ -3,6 +3,7 @@ package com.example.server.security;
 public class InputValidator {
 
     public static boolean isValidName(String name) {
+        // Keep the checks simple and predictable for assignment scope.
         return name != null && !name.isBlank() && name.length() <= 100;
     }
 
